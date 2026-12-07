@@ -1,0 +1,32 @@
+# MegaLinter plugin: reports every HACKATHON-TODO line with grep
+# Use it from a repository's .mega-linter.yml:
+#
+#   PLUGINS:
+#     - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-plugin-hackathon/hackathon.megalinter-descriptor.yml
+---
+descriptor_id: HACKATHON
+descriptor_type: other
+descriptor_label: hackathon
+lint_all_files: true
+linters:
+  - linter_name: grep
+    name: HACKATHON_GREP
+    linter_text: Reports every HACKATHON-TODO line (file, line number, text)
+    linter_url: https://www.gnu.org/software/grep/
+    linter_speed: 1
+    # grep exits 0 when it finds a match: the wrapper inverts it so that a match fails the linter
+    cli_executable: sh
+    cli_executable_help: grep
+    cli_executable_version: grep
+    cli_help_arg_name: --help
+    cli_version_arg_name: --version
+    cli_lint_mode: list_of_files
+    cli_lint_extra_args:
+      - -c
+      - grep -Hn -- 'HACKATHON-TODO' "$@" && exit 1; exit 0
+      - sh
+    examples:
+      - "grep -Hn -- 'HACKATHON-TODO' myfile.py"
+    install:
+      apk:
+        - grep
