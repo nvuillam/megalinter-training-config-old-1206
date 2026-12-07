@@ -1,0 +1,27 @@
+# Shared MegaLinter settings for every Patchwork repository.
+# Extend it from a repository's .mega-linter.yml:
+#
+#   EXTENDS:
+#     - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
+#
+# Repository-specific settings (flavor, path exclusions, linter pre-commands,
+# NATIVE_LINTERS) stay in each repository's own .mega-linter.yml.
+---
+MEGALINTER_VERSION: beta
+
+# all, none, or list of linter keys
+APPLY_FIXES: all
+
+SHOW_ELAPSED_TIME: true
+
+# Generate the SARIF report, uploaded to the GitHub Security tab by the workflow
+SARIF_REPORTER: true
+
+# lychee checks external websites: its count changes without any code change, it reports without blocking
+DISABLE_ERRORS_LINTERS:
+  - SPELL_LYCHEE
+
+# tflint --init downloads its plugins from the GitHub API: without a token it hits the anonymous
+# rate limit (403). MegaLinter hides GITHUB_TOKEN from linters unless it is unsecured for them
+TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES:
+  - GITHUB_TOKEN
