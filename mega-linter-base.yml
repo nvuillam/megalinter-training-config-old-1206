@@ -25,3 +25,7 @@ DISABLE_ERRORS_LINTERS:
 # rate limit (403). MegaLinter hides GITHUB_TOKEN from linters unless it is unsecured for them
 TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES:
   - GITHUB_TOKEN
+
+# Reports every HACKATHON-TODO line with grep (see mega-linter-plugin-hackathon)
+PLUGINS:
+  - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-plugin-hackathon/hackathon.megalinter-descriptor.yml
