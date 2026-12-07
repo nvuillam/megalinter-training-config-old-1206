@@ -8,6 +8,9 @@ descriptor_id: HACKATHON
 descriptor_type: other
 descriptor_label: hackathon
 lint_all_files: true
+# "*" matches every file extension: without it a descriptor of type other receives no file
+file_extensions:
+  - "*"
 linters:
   - linter_name: grep
     name: HACKATHON_GREP
